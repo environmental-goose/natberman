@@ -46,19 +46,16 @@ const About = () => {
                 </h1>
                 <div className="space-y-4 text-muted-foreground leading-relaxed text-left text-backdrop">
                   <p>
-                    I made this site to have a place document projects, art, and photography, and share it with whoever finds them interesting. If you see something cool - feel free to use it, or ask me about it.
+                    I made this site to have a place to document my projects, art, and photography, and share it with whoever finds them interesting. If you see something cool - feel free to use it, or ask me about it.
                   </p>
                   <p>
                     I don't know everything, but I like learning, so if you find a mistake in my code, or know how to design something more effectively drop a comment or reach out - I like getting better.
                   </p>
                   <p>
-                    I graduated from Northeastern University in 2020 with BS in Mechanical Engineering. Since graduating I've worked as a mechanical designer, working on things like high performance 3D printers at Markforged and high volume consumer devices at aerflo.
-                  </p>
-                  <p>
-                    I enjoy mechanical design, photography, soccer, biking, and also hold my private pilots license.
+                    I graduated from Northeastern University in 2020 with BS in Mechanical Engineering. Since graduating I've worked as a mechanical designer, working on a variety of consumer products and precision industrial equipment.
                   </p>
                   <p className="text-sm italic">
-                    Currently working from my Brooklyn closet.
+                    Currently working on frog's physical design team in the New York studio
                   </p>
                 </div>
 
@@ -102,15 +99,15 @@ const About = () => {
                 transition={{ delay: 0.4, duration: 0.5 }}
                 className="w-full flex justify-center"
               >
-                <div className="portrait-frame">
+                <div className="portrait-frame rounded-full">
                   {portraitUrl ? (
                     <img
                       src={portraitUrl}
                       alt="Nathaniel Berman"
-                      className="w-full h-auto object-cover"
+                      className="w-full max-w-xs aspect-square rounded-full object-cover"
                     />
                   ) : (
-                    <div className="w-full aspect-[4/5] bg-muted flex items-center justify-center">
+                    <div className="w-full max-w-xs aspect-square rounded-full bg-muted flex items-center justify-center">
                       <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest">
                         Portrait
                       </span>
@@ -133,19 +130,16 @@ const About = () => {
                 </h1>
                 <div className="space-y-4 text-muted-foreground leading-relaxed text-backdrop">
                   <p>
-                    I made this site to have a place document projects, art, and photography, and share it with whoever finds them interesting. If you see something cool - feel free to use it, or ask me about it.
+                    I made this site to have a place to document my projects, art, and photography, and share it with whoever finds them interesting. If you see something cool - feel free to use it, or ask me about it.
                   </p>
                   <p>
                     I don't know everything, but I like learning, so if you find a mistake in my code, or know how to design something more effectively drop a comment or reach out - I like getting better.
                   </p>
                   <p>
-                    I graduated from Northeastern University in 2020 with BS in Mechanical Engineering. Since graduating I've worked as a mechanical designer, working on things like high performance 3D printers at Markforged and high volume consumer devices at aerflo.
-                  </p>
-                  <p>
-                    I enjoy mechanical design, photography, soccer, biking, and also hold my private pilots license.
+                    I graduated from Northeastern University in 2020 with BS in Mechanical Engineering. Since graduating I've worked as a mechanical designer, working on a variety of consumer products and precision industrial equipment.
                   </p>
                   <p className="text-sm italic">
-                    Currently working from my Brooklyn closet.
+                    Currently working on frog's physical design team in the New York studio
                   </p>
                 </div>
 
@@ -189,15 +183,15 @@ const About = () => {
                 transition={{ delay: 0.4, duration: 0.5 }}
                 className="flex justify-center md:justify-end"
               >
-                <div className="portrait-frame">
+                <div className="portrait-frame rounded-full">
                   {portraitUrl ? (
                     <img
                       src={portraitUrl}
                       alt="Nathaniel Berman"
-                      className="w-64 h-80 md:w-72 md:h-96 object-cover"
+                      className="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover"
                     />
                   ) : (
-                    <div className="w-64 h-80 md:w-72 md:h-96 bg-muted flex items-center justify-center">
+                    <div className="w-64 h-64 md:w-80 md:h-80 rounded-full bg-muted flex items-center justify-center">
                       <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest">
                         Portrait
                       </span>

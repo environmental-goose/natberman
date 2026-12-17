@@ -43,3 +43,16 @@ export function getProjectVideoUrls(projectId: string): string[] {
 export function getProjectText(projectId: string): string | null {
   return byId.get(projectId)?.body || null;
 }
+
+/** Width in px of the smaller gallery copies (THUMB_WIDTH in scripts/build-content.mjs). */
+export const THUMB_WIDTH = 1000;
+
+/**
+ * The smaller gallery copy of a generated image (made by scripts/build-content.mjs in a "thumb" subfolder).
+ * GIFs have none, so they return null.
+ */
+export function getThumbUrl(url: string): string | null {
+  if (!url.startsWith("/media/") || !url.endsWith(".webp")) return null;
+  const slash = url.lastIndexOf("/");
+  return `${url.slice(0, slash)}/thumb${url.slice(slash)}`;
+}

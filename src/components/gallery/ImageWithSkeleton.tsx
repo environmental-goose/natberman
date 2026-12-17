@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { getThumbUrl, THUMB_WIDTH } from "@/utils/contentLoader";
 
 interface ImageWithSkeletonProps {
   src: string;
@@ -8,6 +9,8 @@ interface ImageWithSkeletonProps {
   index: number;
   onClick?: () => void;
   className?: string;
+  /** How wide the image shows, for picking the smaller or full-size copy. Defaults to a two-column gallery. */
+  sizes?: string;
 }
 
 /**
@@ -15,12 +18,16 @@ interface ImageWithSkeletonProps {
  * Prevents layout shift by maintaining space before image loads
  * Uses sequential fade-in animation from top to bottom
  */
-const ImageWithSkeleton = ({ src, alt, index, onClick, className }: ImageWithSkeletonProps) => {
+const ImageWithSkeleton = ({ src, alt, index, onClick, className, sizes = "(min-width: 768px) 50vw, 100vw" }: ImageWithSkeletonProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
 
   // Stagger delay based on index for top-to-bottom loading effect
-  const staggerDelay = index * 0.08;
+  // Capped, so photos far down a long gallery don't wait a second after they load.
+  const staggerDelay = Math.min(index, 5) * 0.08;
+  const thumb = getThumbUrl(src);
+  // The browser picks the smaller copy when it's sharp enough for the space, else the full-size one.
+  const srcSet = thumb ? `${thumb} ${THUMB_WIDTH}w, ${src} 2000w` : undefined;
 
   return (
     <motion.div
@@ -43,7 +50,11 @@ const ImageWithSkeleton = ({ src, alt, index, onClick, className }: ImageWithSke
 
       {/* Actual image with fade-in on load */}
       <motion.img
-        src={src}
+        src={thumb ?? src}
+        srcSet={srcSet}
+        sizes={srcSet ? sizes : undefined}
+        loading={index < 2 ? "eager" : "lazy"}
+        decoding="async"
         alt={alt}
         className={cn(
           "w-full h-auto object-cover transition-opacity duration-500",

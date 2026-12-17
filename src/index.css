@@ -4,8 +4,6 @@
 
 /* The Engineer's Portfolio - Industrial Minimalism Design System */
 
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap');
-
 @layer base {
   :root {
     /* Core Monochrome Palette */
@@ -173,34 +171,12 @@
     @apply w-14 h-14 flex items-center justify-center rounded-lg border border-foreground/20 bg-foreground text-background transition-all duration-200 hover:bg-accent hover:border-accent;
   }
 
-  /* Gallery Card */
-  .gallery-card {
-    @apply overflow-hidden border border-border/30 transition-all duration-300 hover:border-foreground/50;
-  }
-
   /* Portrait Frame */
   .portrait-frame {
     @apply border border-foreground/80 p-1;
   }
-
-  /* Masonry Grid */
-  .masonry-grid {
-    columns: 2;
-    column-gap: 1rem;
-  }
-
-  @media (min-width: 768px) {
-    .masonry-grid {
-      columns: 3;
-    }
-  }
-
-  .masonry-item {
-    @apply break-inside-avoid mb-4;
-  }
 }
 
-#lovable-badge { display: none !important; }
 
 /* Blog markdown prose styles */
 .prose-blog {

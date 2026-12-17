@@ -32,6 +32,8 @@ const CACHE_FILE = path.join(ROOT, "src", "generated", "media-cache.json");
 export const SECTIONS = ["design", "photo", "art", "about"];
 const MAX_EDGE = 2000; // px, longest side of a generated image
 const WEBP_QUALITY = 80;
+const THUMB_WIDTH = 1000; // px, width of the smaller copy used in galleries (full size is kept for the lightbox). Matches THUMB_WIDTH in src/utils/contentLoader.ts
+const THUMB_DIR = "thumb"; // subfolder of each project's media folder that holds the smaller copies
 const RESIZABLE = new Set([".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".avif"]);
 const COPIED = new Set([".gif"]); // animated, served as is
 const HEIC = new Set([".heic", ".heif"]);
@@ -85,11 +87,11 @@ function outputName(file) {
   return COPIED.has(ext) ? `${base}${ext}` : `${base}.webp`;
 }
 
-async function processImage(src, dest, cache, problems) {
+async function processImage(src, dest, thumbDest, cache, problems) {
   const key = path.relative(ROOT, src);
   const hash = crypto.createHash("sha1").update(fs.readFileSync(src)).digest("hex");
-  const signature = `${hash}:${MAX_EDGE}:${WEBP_QUALITY}`;
-  if (cache.old[key] === signature && fs.existsSync(dest)) {
+  const signature = `${hash}:${MAX_EDGE}:${THUMB_WIDTH}:${WEBP_QUALITY}`;
+  if (cache.old[key] === signature && fs.existsSync(dest) && (!thumbDest || fs.existsSync(thumbDest))) {
     cache.next[key] = signature;
     return;
   }
@@ -102,6 +104,14 @@ async function processImage(src, dest, cache, problems) {
         .resize({ width: MAX_EDGE, height: MAX_EDGE, fit: "inside", withoutEnlargement: true })
         .webp({ quality: WEBP_QUALITY })
         .toFile(dest);
+      if (thumbDest) {
+        fs.mkdirSync(path.dirname(thumbDest), { recursive: true });
+        await sharp(src)
+          .rotate()
+          .resize({ width: THUMB_WIDTH, withoutEnlargement: true }) // by width, so srcset's "1000w" is true
+          .webp({ quality: WEBP_QUALITY })
+          .toFile(thumbDest);
+      }
     }
     cache.next[key] = signature;
     cache.converted += 1;
@@ -210,8 +220,11 @@ export async function buildContent({ quiet = false, includeHidden = false } = {}
           continue;
         }
         usedNames.set(outName, file);
-        jobs.push(() => processImage(path.join(dir, file), path.join(outDir, outName), cache, problems));
+        // GIFs are copied as is (they may be animated), so they get no smaller copy.
+        const thumbDest = COPIED.has(path.extname(file).toLowerCase()) ? null : path.join(outDir, THUMB_DIR, outName);
+        jobs.push(() => processImage(path.join(dir, file), path.join(outDir, outName), thumbDest, cache, problems));
         keep.add(path.join(outDir, outName));
+        if (thumbDest) keep.add(thumbDest);
         images.push(`/media/${mediaPath}/${encodeURIComponent(outName)}`);
       }
       imageCount += images.length;

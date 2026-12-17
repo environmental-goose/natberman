@@ -28,6 +28,14 @@ const Lightbox = ({
   const canGoPrev = hasNavigation && currentIndex > 0;
   const canGoNext = hasNavigation && currentIndex < images.length - 1;
 
+  // Start loading the neighbouring full-size photos, so stepping through feels instant.
+  useEffect(() => {
+    if (!isOpen) return;
+    for (const url of [images[currentIndex - 1], images[currentIndex + 1]]) {
+      if (url) new Image().src = url;
+    }
+  }, [isOpen, images, currentIndex]);
+
   const handlePrev = useCallback(() => {
     if (canGoPrev && onNavigate) {
       onNavigate(currentIndex - 1);

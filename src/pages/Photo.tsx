@@ -192,6 +192,7 @@ const Photo = () => {
                         alt={`${selectedLocation.title} - Photo ${i + 1}`}
                         index={i}
                         onClick={() => openLightbox(i)}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                       />
                     </div>
                   ))}
