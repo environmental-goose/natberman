@@ -52,7 +52,8 @@ export const THUMB_WIDTH = 1000;
  * GIFs have none, so they return null.
  */
 export function getThumbUrl(url: string): string | null {
-  if (!url.startsWith("/media/") || !url.endsWith(".webp")) return null;
-  const slash = url.lastIndexOf("/");
-  return `${url.slice(0, slash)}/thumb${url.slice(slash)}`;
+  const [file, version] = url.split("?");
+  if (!file.startsWith("/media/") || !file.endsWith(".webp")) return null;
+  const slash = file.lastIndexOf("/");
+  return `${file.slice(0, slash)}/thumb${file.slice(slash)}${version ? `?${version}` : ""}`;
 }

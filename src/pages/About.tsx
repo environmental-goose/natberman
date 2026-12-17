@@ -54,7 +54,7 @@ const About = () => {
                   <p>
                     I graduated from Northeastern University in 2020 with BS in Mechanical Engineering. Since graduating I've worked as a mechanical designer, working on a variety of consumer products and precision industrial equipment.
                   </p>
-                  <p className="text-sm italic">
+                  <p>
                     Currently working on frog's physical design team in the New York studio
                   </p>
                 </div>
@@ -99,7 +99,7 @@ const About = () => {
                 transition={{ delay: 0.4, duration: 0.5 }}
                 className="w-full flex justify-center"
               >
-                <div className="portrait-frame rounded-full">
+                <div className="rounded-full border-[3px] border-accent p-1">
                   {portraitUrl ? (
                     <img
                       src={portraitUrl}
@@ -138,7 +138,7 @@ const About = () => {
                   <p>
                     I graduated from Northeastern University in 2020 with BS in Mechanical Engineering. Since graduating I've worked as a mechanical designer, working on a variety of consumer products and precision industrial equipment.
                   </p>
-                  <p className="text-sm italic">
+                  <p>
                     Currently working on frog's physical design team in the New York studio
                   </p>
                 </div>
@@ -183,7 +183,7 @@ const About = () => {
                 transition={{ delay: 0.4, duration: 0.5 }}
                 className="flex justify-center md:justify-end"
               >
-                <div className="portrait-frame rounded-full">
+                <div className="rounded-full border-[3px] border-accent p-1">
                   {portraitUrl ? (
                     <img
                       src={portraitUrl}

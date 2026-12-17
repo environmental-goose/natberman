@@ -171,10 +171,6 @@
     @apply w-14 h-14 flex items-center justify-center rounded-lg border border-foreground/20 bg-foreground text-background transition-all duration-200 hover:bg-accent hover:border-accent;
   }
 
-  /* Portrait Frame */
-  .portrait-frame {
-    @apply border border-foreground/80 p-1;
-  }
 }
 
 

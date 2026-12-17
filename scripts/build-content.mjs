@@ -87,9 +87,8 @@ function outputName(file) {
   return COPIED.has(ext) ? `${base}${ext}` : `${base}.webp`;
 }
 
-async function processImage(src, dest, thumbDest, cache, problems) {
+async function processImage(src, hash, dest, thumbDest, cache, problems) {
   const key = path.relative(ROOT, src);
-  const hash = crypto.createHash("sha1").update(fs.readFileSync(src)).digest("hex");
   const signature = `${hash}:${MAX_EDGE}:${THUMB_WIDTH}:${WEBP_QUALITY}`;
   if (cache.old[key] === signature && fs.existsSync(dest) && (!thumbDest || fs.existsSync(thumbDest))) {
     cache.next[key] = signature;
@@ -222,10 +221,13 @@ export async function buildContent({ quiet = false, includeHidden = false } = {}
         usedNames.set(outName, file);
         // GIFs are copied as is (they may be animated), so they get no smaller copy.
         const thumbDest = COPIED.has(path.extname(file).toLowerCase()) ? null : path.join(outDir, THUMB_DIR, outName);
-        jobs.push(() => processImage(path.join(dir, file), path.join(outDir, outName), thumbDest, cache, problems));
+        const srcPath = path.join(dir, file);
+        const hash = crypto.createHash("sha1").update(fs.readFileSync(srcPath)).digest("hex");
+        jobs.push(() => processImage(srcPath, hash, path.join(outDir, outName), thumbDest, cache, problems));
         keep.add(path.join(outDir, outName));
         if (thumbDest) keep.add(thumbDest);
-        images.push(`/media/${mediaPath}/${encodeURIComponent(outName)}`);
+        // "?v=" changes whenever the photo does, so browsers never show a stale copy under the same name.
+        images.push(`/media/${mediaPath}/${encodeURIComponent(outName)}?v=${hash.slice(0, 8)}`);
       }
       imageCount += images.length;
 
